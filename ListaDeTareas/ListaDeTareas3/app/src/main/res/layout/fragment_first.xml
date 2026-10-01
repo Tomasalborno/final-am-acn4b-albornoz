@@ -6,7 +6,6 @@
     android:layout_height="match_parent"
     android:background="@color/background">
 
-    <!-- Encabezado (LinearLayout horizontal con LinearLayout vertical adentro) -->
     <LinearLayout
         android:id="@+id/headerLayout"
         android:layout_width="0dp"
@@ -48,7 +47,6 @@
         </LinearLayout>
     </LinearLayout>
 
-    <!-- Entrada de nueva tarea -->
     <LinearLayout
         android:id="@+id/inputLayout"
         android:layout_width="0dp"
@@ -82,12 +80,12 @@
             android:textColor="@color/white"/>
     </LinearLayout>
 
-    <!-- Lista con scroll: acá se agregan las tareas desde Java -->
     <ScrollView
         android:id="@+id/scrollTareas"
         android:layout_width="0dp"
         android:layout_height="0dp"
-        android:paddingHorizontal="@dimen/screen_padding"
+        android:paddingStart="@dimen/screen_padding"
+        android:paddingEnd="@dimen/screen_padding"
         android:clipToPadding="false"
         app:layout_constraintTop_toBottomOf="@id/inputLayout"
         app:layout_constraintBottom_toTopOf="@id/btnLimpiar"
