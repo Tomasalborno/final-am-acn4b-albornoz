@@ -3,7 +3,6 @@ package com.example.listadetareas;
 import android.content.Context;
 import android.graphics.Paint;
 import android.os.Bundle;
-import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -13,7 +12,6 @@ import android.widget.Button;
 import android.widget.CheckBox;
 import android.widget.EditText;
 import android.widget.ImageButton;
-import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -46,8 +44,10 @@ public class FirstFragment extends Fragment {
         Button btnAgregar = view.findViewById(R.id.btnAgregar);
         Button btnLimpiar = view.findViewById(R.id.btnLimpiar);
 
+        // EVENTO 1: click en "Agregar"
         btnAgregar.setOnClickListener(v -> agregarDesdeInput());
 
+        // EVENTO 2: tecla "Listo" del teclado
         etNuevaTarea.setOnEditorActionListener((v, actionId, event) -> {
             if (actionId == EditorInfo.IME_ACTION_DONE) {
                 agregarDesdeInput();
@@ -56,12 +56,14 @@ public class FirstFragment extends Fragment {
             return false;
         });
 
+        // EVENTO 3: limpiar completadas
         btnLimpiar.setOnClickListener(v -> limpiarCompletadas());
 
-        crearTarea(getString(R.string.tarea_1), R.drawable.ic_task_informe);
-        crearTarea(getString(R.string.tarea_2), R.drawable.ic_task_compras);
-        crearTarea(getString(R.string.tarea_3), R.drawable.ic_task_estudio);
-        crearTarea(getString(R.string.tarea_4), R.drawable.ic_task_reunion);
+        // Tareas de ejemplo (contenido realista)
+        crearTarea(getString(R.string.tarea_1));
+        crearTarea(getString(R.string.tarea_2));
+        crearTarea(getString(R.string.tarea_3));
+        crearTarea(getString(R.string.tarea_4));
         actualizarEstado();
     }
 
@@ -71,19 +73,20 @@ public class FirstFragment extends Fragment {
             etNuevaTarea.setError(getString(R.string.error_vacio));
             return;
         }
-        crearTarea(texto, R.drawable.ic_task_default);
+        crearTarea(texto);
         etNuevaTarea.setText("");
         actualizarEstado();
         Toast.makeText(requireContext(), R.string.msg_agregada, Toast.LENGTH_SHORT).show();
     }
 
-    private void crearTarea(String texto, int iconoRes) {
+    /** Crea una fila de tarea 100% por código Java (elemento dinámico). */
+    private void crearTarea(String texto) {
         Context ctx = requireContext();
         int pad = getResources().getDimensionPixelSize(R.dimen.task_padding);
         int margen = getResources().getDimensionPixelSize(R.dimen.task_margin);
         int iconSize = getResources().getDimensionPixelSize(R.dimen.delete_icon_size);
-        int iconTarea = getResources().getDimensionPixelSize(R.dimen.task_icon_size);
 
+        // Contenedor horizontal
         LinearLayout fila = new LinearLayout(ctx);
         fila.setOrientation(LinearLayout.HORIZONTAL);
         fila.setGravity(Gravity.CENTER_VERTICAL);
@@ -94,29 +97,25 @@ public class FirstFragment extends Fragment {
         lpFila.bottomMargin = margen;
         fila.setLayoutParams(lpFila);
 
+        // CheckBox
         CheckBox check = new CheckBox(ctx);
 
-        ImageView ivIcono = new ImageView(ctx);
-        ivIcono.setImageResource(iconoRes);
-        ivIcono.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
-        LinearLayout.LayoutParams lpIcono = new LinearLayout.LayoutParams(iconTarea, iconTarea);
-        lpIcono.setMarginEnd(getResources().getDimensionPixelSize(R.dimen.element_spacing));
-        ivIcono.setLayoutParams(lpIcono);
-
+        // Texto de la tarea
         TextView tvTarea = new TextView(ctx);
         tvTarea.setText(texto);
-        tvTarea.setTextSize(TypedValue.COMPLEX_UNIT_PX,
-                getResources().getDimension(R.dimen.task_text_size));
+        tvTarea.setTextSize(16);
         tvTarea.setTextColor(getResources().getColor(R.color.text_primary, ctx.getTheme()));
         tvTarea.setLayoutParams(new LinearLayout.LayoutParams(0,
                 ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
 
+        // Botón eliminar con ícono
         ImageButton btnBorrar = new ImageButton(ctx);
         btnBorrar.setImageResource(R.drawable.ic_delete);
         btnBorrar.setBackground(null);
         btnBorrar.setContentDescription(getString(R.string.cd_eliminar));
         btnBorrar.setLayoutParams(new LinearLayout.LayoutParams(iconSize, iconSize));
 
+        // EVENTO: tildar -> tachar texto y cambiar color
         check.setOnCheckedChangeListener((buttonView, marcado) -> {
             if (marcado) {
                 tvTarea.setPaintFlags(tvTarea.getPaintFlags() | Paint.STRIKE_THRU_TEXT_FLAG);
@@ -128,6 +127,7 @@ public class FirstFragment extends Fragment {
             actualizarEstado();
         });
 
+        // EVENTO: eliminar una tarea
         btnBorrar.setOnClickListener(v -> {
             listaTareas.removeView(fila);
             actualizarEstado();
@@ -135,7 +135,6 @@ public class FirstFragment extends Fragment {
         });
 
         fila.addView(check);
-        fila.addView(ivIcono);
         fila.addView(tvTarea);
         fila.addView(btnBorrar);
         listaTareas.addView(fila);
@@ -160,6 +159,7 @@ public class FirstFragment extends Fragment {
         actualizarEstado();
     }
 
+    /** Actualiza contador de pendientes y mensaje de lista vacía. */
     private void actualizarEstado() {
         int pendientes = 0;
         for (int i = 0; i < listaTareas.getChildCount(); i++) {
