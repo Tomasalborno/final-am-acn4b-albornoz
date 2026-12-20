@@ -1,13 +1,9 @@
 <resources>
     <string name="app_name">Lista de Tareas</string>
-    <string name="action_settings">Settings</string>
     <string name="first_fragment_label">Mis Tareas</string>
-    <string name="second_fragment_label">Second Fragment</string>
-    <string name="next">Next</string>
-    <string name="previous">Previous</string>
+    <string name="second_fragment_label">Frase del día</string>
 
     <string name="titulo_app">Mis Tareas</string>
-    <string name="contador_pendientes">%1$d tareas pendientes</string>
     <string name="hint_nueva_tarea">Escribí una nueva tarea…</string>
     <string name="btn_agregar">Agregar</string>
     <string name="btn_limpiar">Limpiar completadas</string>
@@ -15,7 +11,6 @@
     <string name="error_vacio">Escribí algo antes de agregar</string>
     <string name="msg_agregada">Tarea agregada</string>
     <string name="msg_eliminada">Tarea eliminada</string>
-    <string name="msg_limpiadas">Se eliminaron %1$d tareas completadas</string>
     <string name="msg_nada_limpiar">No hay tareas completadas</string>
     <string name="cd_eliminar">Eliminar tarea</string>
     <string name="cd_logo">Ícono de lista de tareas</string>
@@ -24,41 +19,89 @@
     <string name="tarea_3">Estudiar para el parcial de Base de Datos</string>
     <string name="tarea_4">Reunión de equipo por videollamada</string>
 
-    <string name="lorem_ipsum">
-        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nam in scelerisque sem. Mauris
-        volutpat, dolor id interdum ullamcorper, risus dolor egestas lectus, sit amet mattis purus
-        dui nec risus. Maecenas non sodales nisi, vel dictum dolor. Class aptent taciti sociosqu ad
-        litora torquent per conubia nostra, per inceptos himenaeos. Suspendisse blandit eleifend
-        diam, vel rutrum tellus vulputate quis. Aliquam eget libero aliquet, imperdiet nisl a,
-        ornare ex. Sed rhoncus est ut libero porta lobortis. Fusce in dictum tellus.\n\n
-        Suspendisse interdum ornare ante. Aliquam nec cursus lorem. Morbi id magna felis. Vivamus
-        egestas, est a condimentum egestas, turpis nisl iaculis ipsum, in dictum tellus dolor sed
-        neque. Morbi tellus erat, dapibus ut sem a, iaculis tincidunt dui. Interdum et malesuada
-        fames ac ante ipsum primis in faucibus. Curabitur et eros porttitor, ultricies urna vitae,
-        molestie nibh. Phasellus at commodo eros, non aliquet metus. Sed maximus nisl nec dolor
-        bibendum, vel congue leo egestas.\n\n
-        Sed interdum tortor nibh, in sagittis risus mollis quis. Curabitur mi odio, condimentum sit
-        amet auctor at, mollis non turpis. Nullam pretium libero vestibulum, finibus orci vel,
-        molestie quam. Fusce blandit tincidunt nulla, quis sollicitudin libero facilisis et. Integer
-        interdum nunc ligula, et fermentum metus hendrerit id. Vestibulum lectus felis, dictum at
-        lacinia sit amet, tristique id quam. Cras eu consequat dui. Suspendisse sodales nunc ligula,
-        in lobortis sem porta sed. Integer id ultrices magna, in luctus elit. Sed a pellentesque
-        est.\n\n
-        Aenean nunc velit, lacinia sed dolor sed, ultrices viverra nulla. Etiam a venenatis nibh.
-        Morbi laoreet, tortor sed facilisis varius, nibh orci rhoncus nulla, id elementum leo dui
-        non lorem. Nam mollis ipsum quis auctor varius. Quisque elementum eu libero sed commodo. In
-        eros nisl, imperdiet vel imperdiet et, scelerisque a mauris. Pellentesque varius ex nunc,
-        quis imperdiet eros placerat ac. Duis finibus orci et est auctor tincidunt. Sed non viverra
-        ipsum. Nunc quis augue egestas, cursus lorem at, molestie sem. Morbi a consectetur ipsum, a
-        placerat diam. Etiam vulputate dignissim convallis. Integer faucibus mauris sit amet finibus
-        convallis.\n\n
-        Phasellus in aliquet mi. Pellentesque habitant morbi tristique senectus et netus et
-        malesuada fames ac turpis egestas. In volutpat arcu ut felis sagittis, in finibus massa
-        gravida. Pellentesque id tellus orci. Integer dictum, lorem sed efficitur ullamcorper,
-        libero justo consectetur ipsum, in mollis nisl ex sed nisl. Donec maximus ullamcorper
-        sodales. Praesent bibendum rhoncus tellus nec feugiat. In a ornare nulla. Donec rhoncus
-        libero vel nunc consequat, quis tincidunt nisl eleifend. Cras bibendum enim a justo luctus
-        vestibulum. Fusce dictum libero quis erat maximus, vitae volutpat diam dignissim.
-    </string>
 
+    <string name="btn_motivacion">Frase del día</string>
+    <string name="motivacion_titulo">Un poco de motivación</string>
+    <string name="btn_otra_frase">Otra frase</string>
+    <string name="btn_volver_tareas">Mis tareas</string>
+    <string name="cd_imagen_motivacion">Foto de inspiración</string>
+    <string name="cargando">Cargando…</string>
+    <string name="error_red">No se pudo cargar la frase. Revisá tu conexión a internet.</string>
+    <string name="frase_formato">“%1$s”</string>
+    <string name="autor_formato">— %1$s</string>
+
+    <string name="detalle_titulo">Detalle de la tarea</string>
+    <string name="detalle_creada">Creada el %1$s</string>
+    <string name="detalle_estado_pendiente">Estado: pendiente</string>
+    <string name="detalle_estado_completada">Estado: completada ✔</string>
+    <string name="btn_marcar_completada">Marcar completada</string>
+    <string name="btn_marcar_pendiente">Marcar pendiente</string>
+    <string name="btn_volver">Volver</string>
+    <plurals name="contador_pendientes">
+        <item quantity="one">%1$d tarea pendiente</item>
+        <item quantity="other">%1$d tareas pendientes</item>
+    </plurals>
+    <plurals name="msg_limpiadas">
+        <item quantity="one">Se eliminó %1$d tarea completada</item>
+        <item quantity="other">Se eliminaron %1$d tareas completadas</item>
+    </plurals>
+
+    <!-- Acceso: login y registro -->
+    <string name="login_titulo">Iniciá sesión</string>
+    <string name="login_subtitulo">Tus tareas, guardadas en la nube y disponibles donde estés</string>
+    <string name="registro_titulo">Creá tu cuenta</string>
+    <string name="registro_subtitulo">Sólo te lleva un minuto</string>
+    <string name="hint_nombre">Nombre</string>
+    <string name="hint_email">Email</string>
+    <string name="hint_password">Contraseña</string>
+    <string name="hint_password_confirmar">Repetí la contraseña</string>
+    <string name="btn_ingresar">Ingresar</string>
+    <string name="btn_crear_cuenta">Crear cuenta</string>
+    <string name="link_olvide_password">¿Olvidaste tu contraseña?</string>
+    <string name="link_ir_registro">¿No tenés cuenta? Registrate</string>
+    <string name="link_ir_login">¿Ya tenés cuenta? Iniciá sesión</string>
+
+    <!-- Validaciones y errores de acceso -->
+    <string name="error_nombre">Ingresá tu nombre (mínimo 2 letras)</string>
+    <string name="error_email">Ingresá un email válido</string>
+    <string name="error_email_recuperar">Escribí tu email para recuperar la contraseña</string>
+    <string name="error_password">La contraseña debe tener al menos 6 caracteres</string>
+    <string name="error_password_distinta">Las contraseñas no coinciden</string>
+    <string name="err_credenciales">Email o contraseña incorrectos</string>
+    <string name="err_email_en_uso">Ese email ya tiene una cuenta. Probá iniciar sesión</string>
+    <string name="err_password_debil">La contraseña es muy débil. Usá al menos 6 caracteres</string>
+    <string name="err_sin_conexion">Sin conexión a internet. Revisá tu red e intentá de nuevo</string>
+    <string name="err_auth_generico">No se pudo completar la operación. Intentá de nuevo</string>
+
+    <!-- Avisos (Toast) -->
+    <string name="msg_bienvenido">¡Hola de nuevo!</string>
+    <string name="msg_email_no_verificado">Ingresaste, pero tu email todavía no está verificado</string>
+    <string name="msg_cuenta_creada">¡Cuenta creada! Ya podés usar la app</string>
+    <string name="msg_verificacion_enviada">Te enviamos un email para verificar tu cuenta</string>
+    <string name="msg_error_verificacion">No se pudo enviar el email de verificación</string>
+    <string name="msg_reset_enviado">Te enviamos un email para restablecer tu contraseña</string>
+    <string name="msg_reset_error">No se pudo enviar el email. Revisá la dirección</string>
+    <string name="msg_perfil_no_cargado">No se pudieron cargar tus datos de la nube</string>
+    <string name="msg_error_perfil_creacion">Se creó la cuenta, pero no se pudieron guardar tus datos iniciales</string>
+    <string name="msg_perfil_guardado">Datos guardados</string>
+    <string name="msg_error_guardar_perfil">No se pudieron guardar los cambios</string>
+    <string name="msg_sesion_cerrada">Sesión cerrada</string>
+    <string name="msg_error_carga">No se pudieron cargar tus tareas. Volvé a entrar a la pantalla para reintentar</string>
+    <string name="msg_error_sync">No se pudo sincronizar el último cambio con la nube</string>
+
+    <!-- Pantalla principal -->
+    <string name="saludo">Hola, %1$s</string>
+    <string name="cd_perfil">Abrir mi perfil</string>
+
+    <!-- Perfil -->
+    <string name="perfil_label">Mi perfil</string>
+    <string name="perfil_datos">Mis datos</string>
+    <string name="hint_carrera">Carrera u ocupación</string>
+    <string name="btn_guardar_cambios">Guardar cambios</string>
+    <string name="btn_reenviar_verificacion">Reenviar email de verificación</string>
+    <string name="btn_cerrar_sesion">Cerrar sesión</string>
+    <string name="perfil_verificado">Email verificado ✔</string>
+    <string name="perfil_no_verificado">Email sin verificar</string>
+    <string name="perfil_estadisticas">Tareas: %1$d · Completadas: %2$d</string>
+    <string name="cd_avatar">Foto de perfil</string>
 </resources>

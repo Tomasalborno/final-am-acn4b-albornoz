@@ -12,4 +12,13 @@
     <dimen name="radius_header">24dp</dimen>
     <dimen name="stroke_width">1dp</dimen>
     <dimen name="task_icon_size">32dp</dimen>
+    <dimen name="detail_icon_size">96dp</dimen>
+    <dimen name="motivacion_image_height">220dp</dimen>
+    <dimen name="quote_text_size">18sp</dimen>
+    <dimen name="field_spacing">12dp</dimen>
+    <dimen name="login_logo_size">72dp</dimen>
+    <dimen name="profile_button_size">48dp</dimen>
+    <dimen name="touch_target">48dp</dimen>
+    <dimen name="avatar_size">96dp</dimen>
+    <dimen name="avatar_padding">20dp</dimen>
 </resources>
