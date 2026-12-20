@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "777092917716",
+    "project_id": "lista-de-tareas-davinci",
+    "storage_bucket": "lista-de-tareas-davinci.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:777092917716:android:cd6b2b286ca32cf8bd4e41",
+        "android_client_info": {
+          "package_name": "lista.de.tareas"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDmpa9k9eD8s7PAQniJm-4NBiDTc9WBZjI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
